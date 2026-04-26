@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package configaudit;
+
+option go_package = "github.com/example/configaudit/proto";
+
+// ConfigAudit сервис для проверки конфигураций
+service ConfigAudit {
+  // Audit проверяет конфигурацию и возвращает найденные проблемы
+  rpc Audit(AuditRequest) returns (AuditResponse);
+}
+
+message AuditRequest {
+  // Содержимое конфигурационного файла (YAML или JSON)
+  string content = 1;
+  // Имя файла (опционально, для идентификации в отчёте)
+  string filename = 2;
+}
+
+message AuditResponse {
+  repeated Issue issues = 1;
+  int32 total_issues = 2;
+}
+
+message Issue {
+  string rule_id = 1;
+  string severity = 2;
+  string title = 3;
+  string description = 4;
+  string recommendation = 5;
+  string path = 6;
+}

@@ -1,0 +1,31 @@
+# ── Тестовый конфиг с намеренными проблемами ──────────────────────────────
+
+version: "2.1"
+
+server:
+  host: 0.0.0.0          # MEDIUM: bind all interfaces
+  port: 8080
+  tls:
+    enabled: false        # HIGH: TLS disabled
+    insecure_skip_verify: true  # HIGH: certificate check disabled
+
+log:
+  output: stdout
+  level: debug            # LOW: debug mode
+
+database:
+  host: db.internal
+  port: 5432
+  password: "super$ecret123"   # HIGH: plaintext password
+  tls_verify: false             # HIGH: TLS verify off
+
+auth:
+  jwt_secret: "mysecretkey"    # HIGH: plaintext secret
+  algorithm: HS256
+
+storage:
+  digest-algorithm: MD5  # HIGH: weak algorithm
+  encryption-cipher: DES # HIGH: weak algorithm
+
+files:
+  config_mode: "0777"    # MEDIUM: too permissive

@@ -1,0 +1,33 @@
+{
+  "version": "2.1",
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8080,
+    "tls": {
+      "enabled": true,
+      "cert": "/etc/ssl/certs/app.crt",
+      "key": "/etc/ssl/private/app.key"
+    }
+  },
+  "log": {
+    "output": "stdout",
+    "level": "info"
+  },
+  "database": {
+    "host": "db.internal",
+    "port": 5432,
+    "password": "${DB_PASSWORD}",
+    "tls_verify": true
+  },
+  "auth": {
+    "jwt_secret": "env:JWT_SECRET",
+    "algorithm": "RS256"
+  },
+  "storage": {
+    "digest-algorithm": "SHA-256",
+    "encryption-cipher": "AES-256-GCM"
+  },
+  "files": {
+    "config_mode": "0640"
+  }
+}
